@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# Pomotree
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Pomotree is a minimalistic, clean Pomodoro timer that helps you focus while growing a virtual forest. 
 
-Currently, two official plugins are available:
+## Features
+- **Distraction-Free UI**: A sleek, light theme inspired by mindful apps like Headspace.
+- **Dynamic Growth**: Watch a beautifully animated SVG tomato tree grow from a seedling to a full plant as your timer ticks down.
+- **Memory Forest**: Your completed sessions are saved locally, allowing you to look back at the "grove" you've planted each day.
+- **Gentle Audio**: Built entirely with the native Web Audio API, featuring extremely soft, low-pass meditation bells and chimes that won't jolt you out of your flow.
+- **Custom Timers**: Easily set custom durations for both your work sessions and breaks.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting Started
 
-## React Compiler
+1. Clone or download the repository.
+2. Install dependencies: `npm install`
+3. Start the dev server: `npm run dev`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+*Note: This is a quick utility app entirely designed and created by Gemini.*

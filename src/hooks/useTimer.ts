@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import { playAnnouncement, playChime, playTick } from '../utils/audio';
+import { playBell, playChime, playTick } from '../utils/audio';
 
 export type Mode = 'Work' | 'Break';
 
 export const useTimer = (onComplete: (mode: Mode) => void) => {
   const [mode, setMode] = useState<Mode>('Work');
-  const [duration, setDuration] = useState(25 * 60); // In seconds
+  const [duration, setDuration] = useState(25* 60); // In seconds
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isActive, setIsActive] = useState(false);
   
@@ -30,7 +30,7 @@ export const useTimer = (onComplete: (mode: Mode) => void) => {
             audioTriggered.current.ticks.add(next);
           }
           if (next === 0) {
-            playAnnouncement(mode);
+            playBell();
           }
           
           return next;

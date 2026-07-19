@@ -13,15 +13,32 @@ const resumeAudio = async () => {
   }
 };
 
-export const playAnnouncement = (mode: string) => {
-  if ('speechSynthesis' in window) {
-    const text = mode === 'Work' ? "Session complete." : "Break complete.";
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.volume = 0.5; // very subtle
-    utterance.rate = 0.9;   // calm, slightly slower pace
-    utterance.pitch = 1.0;  // gentle pitch
-    window.speechSynthesis.speak(utterance);
-  }
+export const playBell = async () => {
+  await resumeAudio();
+  if (!audioCtx) return;
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  
+  // Deep, resonant, and subtle low-pass bell (like a meditation bowl)
+  osc1.type = 'sine';
+  osc2.type = 'sine';
+  osc1.frequency.value = 329.63; // E4 - lower, warmer pitch
+  osc2.frequency.value = 331.00; // Slight detune for a natural, rich beating effect
+  
+  // Very soft gain with a smooth attack and long fade
+  gain.gain.setValueAtTime(0, audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.1); 
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 5.0);
+  
+  osc1.connect(gain);
+  osc2.connect(gain);
+  gain.connect(audioCtx.destination);
+  
+  osc1.start();
+  osc2.start();
+  osc1.stop(audioCtx.currentTime + 5.0);
+  osc2.stop(audioCtx.currentTime + 5.0);
 };
 
 export const playChime = async () => {
